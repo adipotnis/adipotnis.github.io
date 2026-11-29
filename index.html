@@ -256,6 +256,90 @@
   .proj-group[id] { scroll-margin-top: 2rem; }
   .proj-group + h3 { margin-top: 0; }
 
+  /* ---------- Domain filter ---------- */
+  :root {
+    --d-agent: #4f7cac;
+    --d-post: #b8763e;
+    --d-control: #5b8a5f;
+    --d-hw: #8a6aa8;
+  }
+  :root[data-theme="dark"] {
+    --d-agent: #7fa6d1;
+    --d-post: #d69a62;
+    --d-control: #8bb88e;
+    --d-hw: #b49ad0;
+  }
+  [data-d="agent"]   { --d: var(--d-agent); }
+  [data-d="post"]    { --d: var(--d-post); }
+  [data-d="control"] { --d: var(--d-control); }
+  [data-d="hw"]      { --d: var(--d-hw); }
+
+  .work-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: -0.5rem 0 1.5rem;
+  }
+  .work-filter button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.4em 0.75em;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+  }
+  .work-filter button:hover { color: var(--ink); border-color: var(--muted); }
+  .work-filter button[aria-pressed="true"] {
+    color: var(--ink);
+    border-color: var(--d, var(--ink));
+    background: color-mix(in srgb, var(--d, var(--ink)) 9%, transparent);
+  }
+  .work-filter button .n { opacity: 0.6; }
+  .work-filter button.zero:not([aria-pressed="true"]) { opacity: 0.45; }
+  @media (max-width: 600px) {
+    /* one swipeable row on phones instead of wrapping */
+    .work-filter {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-left: -1.25rem;
+      margin-right: -1.25rem;
+      padding: 0 1.25rem;
+    }
+    .work-filter::-webkit-scrollbar { display: none; }
+    .work-filter button { flex: 0 0 auto; }
+  }
+
+  .dot, .domain::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--d);
+    flex: 0 0 auto;
+  }
+  .domain {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--d);
+  }
+  .domain::before { content: ""; display: inline-block; }
+
+  .pub { margin-bottom: 1.75rem; }
+  .pub h3 { margin-top: 0; }
+  .work-filter + .proj-group,
+  .filter-empty + .proj-group { margin-top: 0; }
+  .filter-empty { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  [data-domain][hidden], .proj-group[hidden] { display: none; }
+
   ul.clean { padding-left: 1.1rem; margin: 0.5rem 0; }
   ul.clean li { margin: 0.35rem 0; color: var(--ink-soft); }
 
@@ -546,10 +630,12 @@
     <!-- Publications -->
     <section id="publications">
       <h2 class="section-title">Publications</h2>
+      <div class="work-filter" role="group" aria-label="Filter publications by domain"></div>
 
+      <article class="pub" data-domain="agent">
       <h3>CATNAV: Cached Vision-Language Traversability for Efficient Zero-Shot Robot Navigation</h3>
       <p class="authors"><strong>Aditya Potnis</strong>, Francisco Affonso, Shreya Gummadi, Naveen Kumar Uppalapati, Girish Chowdhary</p>
-      <p class="meta-line"><a href="https://arxiv.org/abs/2603.22800" target="_blank" rel="noopener">Paper</a> &nbsp;|&nbsp; <a href="https://adipotnis.github.io/catnav-website/" target="_blank" rel="noopener">Website</a></p>
+      <p class="meta-line"><span class="domain" data-d="agent">Agent harnesses</span> &nbsp;|&nbsp; <a href="https://arxiv.org/abs/2603.22800" target="_blank" rel="noopener">Paper</a> &nbsp;|&nbsp; <a href="https://adipotnis.github.io/catnav-website/" target="_blank" rel="noopener">Website</a></p>
       <div class="side-by-side">
         <div class="media">
           <video controls><source src="images/catnav_1min.mp4" type="video/mp4"></video>
@@ -558,10 +644,12 @@
           <p>A zero-shot, embodiment-aware traversability framework using multimodal LLMs for navigation costmaps. Visuosemantic caching cuts VLM queries 85.7%, with a 10% higher goal-reaching rate and 33% fewer constraint violations than SOTA VLA baselines on a quadruped.</p>
         </div>
       </div>
+      </article>
 
+      <article class="pub" data-domain="control">
       <h3>CTS-MoE: Keeping Jerk in Check &mdash; Jointly Trained Perception-Gated Experts for Smooth Terrain Transitions</h3>
       <p class="authors">Francisco Affonso, Matheus P. Angarola, Ana Luiza Mineiro, <strong>Aditya Potnis</strong>, Marcelo Becker, Girish Chowdhary</p>
-      <p class="meta-line">CoRL 2026 Workshops: <a href="https://contact-rich-loco-manipulation.github.io" target="_blank" rel="noopener">Open Problems in Contact-Rich Loco-Manipulation</a> &amp; <a href="https://compogen-robotics.github.io/corl2026/" target="_blank" rel="noopener">Compositional Generalization for Real-World Robot Learning</a> &nbsp;|&nbsp; <a href="https://arxiv.org/abs/2606.19633" target="_blank" rel="noopener">Paper</a> &nbsp;|&nbsp; <a href="https://cts-moe.github.io/" target="_blank" rel="noopener">Website</a></p>
+      <p class="meta-line"><span class="domain" data-d="control">Navigation &amp; control</span> &nbsp;|&nbsp; CoRL 2026 Workshops: <a href="https://contact-rich-loco-manipulation.github.io" target="_blank" rel="noopener">Open Problems in Contact-Rich Loco-Manipulation</a> &amp; <a href="https://compogen-robotics.github.io/corl2026/" target="_blank" rel="noopener">Compositional Generalization for Real-World Robot Learning</a> &nbsp;|&nbsp; <a href="https://arxiv.org/abs/2606.19633" target="_blank" rel="noopener">Paper</a> &nbsp;|&nbsp; <a href="https://cts-moe.github.io/" target="_blank" rel="noopener">Website</a></p>
       <div class="side-by-side">
         <div class="media">
           <video autoplay muted loop playsinline><source src="images/cts-moe-slides.mp4" type="video/mp4"></video>
@@ -570,10 +658,12 @@
           <p>CTS-MoE jointly trains a perception-gated mixture-of-experts actor with task-specific critics for smooth terrain transitions in legged locomotion, with no terrain label, selector, or distillation stage at deployment. It raises connected-course success to 93.3% over hierarchical and distilled baselines, cuts action jerk by about a third, and transfers to a Unitree Go1 outdoors.</p>
         </div>
       </div>
+      </article>
 
+      <article class="pub" data-domain="agent">
       <h3>Visual-Language-Guided Task Planning for Horticultural Robots</h3>
       <p class="authors">Jose Cuaran*, Kendall Koe*, <strong>Aditya Potnis</strong>, Naveen Kumar Uppalapati, Girish Chowdhary</p>
-      <p class="meta-line">Computers and Electronics in Agriculture &nbsp;|&nbsp; <a href="https://www.arxiv.org/abs/2601.11906" target="_blank" rel="noopener">Paper</a> &nbsp;|&nbsp; <a href="https://kendallkoe.com/Visual-Language-Guided-Task-Planning-for-Horticultural-Robots/" target="_blank" rel="noopener">Website</a></p>
+      <p class="meta-line"><span class="domain" data-d="agent">Agent harnesses</span> &nbsp;|&nbsp; Computers and Electronics in Agriculture &nbsp;|&nbsp; <a href="https://www.arxiv.org/abs/2601.11906" target="_blank" rel="noopener">Paper</a> &nbsp;|&nbsp; <a href="https://kendallkoe.com/Visual-Language-Guided-Task-Planning-for-Horticultural-Robots/" target="_blank" rel="noopener">Website</a></p>
       <div class="side-by-side">
         <div class="media">
           <video controls><source src="images/horticultural_robot.mp4" type="video/mp4"></video>
@@ -582,6 +672,7 @@
           <p>A modular, VLM-guided framework that interleaves natural-language queries with action primitives for autonomous crop monitoring. Benchmarking MLLMs on long-horizon planning, it matches humans on short-horizon tasks but degrades on long-horizon ones with noisy semantic maps.</p>
         </div>
       </div>
+      </article>
 
       <p class="meta-line">more coming soon &hellip;</p>
     </section>
@@ -616,16 +707,17 @@
     <!-- Projects -->
     <section id="projects">
       <h2 class="section-title">Projects</h2>
+      <div class="work-filter" role="group" aria-label="Filter projects by domain"></div>
 
       <p class="proj-group">Perception &amp; Foundation Models</p>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="post">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <video class="project-thumb" src="images/vjepa_vid_gen/clip_jackal_2019-12-19-10-58-43_3_r01.mp4" muted autoplay loop playsinline></video>
           <div class="project-preview-info">
             <h3>Visual Navigation Policy with V-JEPA2 and Diffusion Policy</h3>
-            <p class="meta-line"><a href="https://github.com/adipotnis/DiffusionNav" target="_blank" rel="noopener">Code</a></p>
+            <p class="meta-line"><span class="domain" data-d="post">Post-training</span> &nbsp;|&nbsp; <a href="https://github.com/adipotnis/DiffusionNav" target="_blank" rel="noopener">Code</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -641,13 +733,13 @@
         </div>
       </details>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="control">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <video class="project-thumb" src="images/cs588_group10.mp4" muted autoplay loop playsinline></video>
           <div class="project-preview-info">
             <h3>Adapt: Diffusion-Predicted Pedestrian Avoidance with MPPI Control on the Polaris GEM e4 (CS 588)</h3>
-            <p class="meta-line"><a href="docs/cs588_group10.pdf" target="_blank" rel="noopener">Report</a></p>
+            <p class="meta-line"><span class="domain" data-d="control">Navigation &amp; control</span> &nbsp;|&nbsp; <a href="docs/cs588_group10.pdf" target="_blank" rel="noopener">Report</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -662,13 +754,13 @@
         </div>
       </details>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="post">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <img class="project-thumb" src="images/topreward.png" alt="TOPReward predicted progress curve on an Ego4D clip">
           <div class="project-preview-info">
             <h3>TOPReward on Ego4D &ndash; Token-Probability Rewards for Egocentric Video</h3>
-            <p class="meta-line"><a href="https://github.com/adipotnis/ego4d_toprewards_experiments" target="_blank" rel="noopener">Code</a></p>
+            <p class="meta-line"><span class="domain" data-d="post">Post-training</span> &nbsp;|&nbsp; <a href="https://github.com/adipotnis/ego4d_toprewards_experiments" target="_blank" rel="noopener">Code</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -685,13 +777,13 @@
 
       <p class="proj-group">Hardware, Simulation &amp; Tooling</p>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="hw">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <img class="project-thumb" src="images/multiplexer-arm-2.gif" alt="Multiplexer arm">
           <div class="project-preview-info">
             <h3>Design and Analysis of Tendon actuated Robotic arm using Bowden cables and Mechanical Multiplexing (Thesis @ COEP)</h3>
-            <p class="meta-line"><a href="docs/robotic_arm_mux_report.pdf" target="_blank" rel="noopener">Report</a></p>
+            <p class="meta-line"><span class="domain" data-d="hw">Hardware &amp; tooling</span> &nbsp;|&nbsp; <a href="docs/robotic_arm_mux_report.pdf" target="_blank" rel="noopener">Report</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -707,13 +799,13 @@
         </div>
       </details>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="hw">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <img class="project-thumb" src="images/20250312-1307-47.1662169.gif" alt="Salto animation">
           <div class="project-preview-info">
             <h3>Salto Simulator for development</h3>
-            <p class="meta-line"><a href="https://github.com/adipotnis/gazebo_plugin_salto" target="_blank" rel="noopener">Code</a></p>
+            <p class="meta-line"><span class="domain" data-d="hw">Hardware &amp; tooling</span> &nbsp;|&nbsp; <a href="https://github.com/adipotnis/gazebo_plugin_salto" target="_blank" rel="noopener">Code</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -730,13 +822,13 @@
 
       <p class="proj-group">Generative Models</p>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="post">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <video class="project-thumb" src="images/vid-gen-robot.mp4" muted autoplay loop playsinline></video>
           <div class="project-preview-info">
             <h3>Low-Rank Adaptation for Video Generation with semantic relative pose prompts (CS 598 3D Vision, HACKER Project)</h3>
-            <p class="meta-line"><a href="https://github.com/chih-hao-lin/3DV_2025Fall/tree/main/group_09_video_generation/apotnis2_lora_finetune" target="_blank" rel="noopener">Code</a></p>
+            <p class="meta-line"><span class="domain" data-d="post">Post-training</span> &nbsp;|&nbsp; <a href="https://github.com/chih-hao-lin/3DV_2025Fall/tree/main/group_09_video_generation/apotnis2_lora_finetune" target="_blank" rel="noopener">Code</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -751,13 +843,13 @@
         </div>
       </details>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="post">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <img class="project-thumb" src="images/Screenshot 2025-07-26 044527.png" alt="GhibliDream samples">
           <div class="project-preview-info">
             <h3>GhibliDream &ndash; Studio-Ghibli inspired Stylization of Stable Diffusion (CS 444)</h3>
-            <p class="meta-line"><a href="docs/CS444-ghiblidream.pdf" target="_blank" rel="noopener">Report</a></p>
+            <p class="meta-line"><span class="domain" data-d="post">Post-training</span> &nbsp;|&nbsp; <a href="docs/CS444-ghiblidream.pdf" target="_blank" rel="noopener">Report</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -774,13 +866,13 @@
 
       <p class="proj-group" id="mentoring">Mentoring</p>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="agent">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <video class="project-thumb" src="images/conversational-navila.mp4" muted autoplay loop playsinline></video>
           <div class="project-preview-info">
             <h3>Conversational VLA Navigation on a Quadruped (with Sunny Deshpande)</h3>
-            <p class="meta-line"><a href="https://github.com/SunnyDeshpande/conversational-navila-quadruped" target="_blank" rel="noopener">Code</a> &nbsp;|&nbsp; <a href="https://www.sunnydeshpande.com/" target="_blank" rel="noopener">Sunny's Website</a></p>
+            <p class="meta-line"><span class="domain" data-d="agent">Agent harnesses</span> &nbsp;|&nbsp; <a href="https://github.com/SunnyDeshpande/conversational-navila-quadruped" target="_blank" rel="noopener">Code</a> &nbsp;|&nbsp; <a href="https://www.sunnydeshpande.com/" target="_blank" rel="noopener">Sunny's Website</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -798,13 +890,13 @@
 
       <p class="proj-group">More Projects</p>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="control">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <img class="project-thumb" src="images/smartnav-image.png" alt="SmartNav segmentation">
           <div class="project-preview-info">
             <h3>Semantic-aware segmentation and navigation using CLIPSeg (CS440)</h3>
-            <p class="meta-line"><a href="docs/smartnav.pdf" target="_blank" rel="noopener">Slides</a> &nbsp;|&nbsp; <a href="docs/CS440-Final-Project.pdf" target="_blank" rel="noopener">Report</a></p>
+            <p class="meta-line"><span class="domain" data-d="control">Navigation &amp; control</span> &nbsp;|&nbsp; <a href="docs/smartnav.pdf" target="_blank" rel="noopener">Slides</a> &nbsp;|&nbsp; <a href="docs/CS440-Final-Project.pdf" target="_blank" rel="noopener">Report</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -819,12 +911,12 @@
         </div>
       </details>
 
-      <details class="project-card">
+      <details class="project-card" data-domain="hw">
         <summary>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
           <div class="project-preview-info">
             <h3>ROS1 ROS2 bridge for faster debugging and code refactoring</h3>
-            <p class="meta-line"><a href="https://github.com/adipotnis/ros1_bridge_ws" target="_blank" rel="noopener">Code</a></p>
+            <p class="meta-line"><span class="domain" data-d="hw">Hardware &amp; tooling</span> &nbsp;|&nbsp; <a href="https://github.com/adipotnis/ros1_bridge_ws" target="_blank" rel="noopener">Code</a></p>
           </div>
         </summary>
         <div class="project-detail">
@@ -841,6 +933,70 @@
 </div>
 
 <script>
+  // Domain filter: one bar per section, kept in sync. Items carry data-domain.
+  (function () {
+    var DOMAINS = [
+      ['all', 'All'],
+      ['agent', 'Agent harnesses'],
+      ['post', 'Post-training'],
+      ['control', 'Navigation & control'],
+      ['hw', 'Hardware & tooling']
+    ];
+    var bars = document.querySelectorAll('.work-filter');
+    if (!bars.length) return;
+
+    bars.forEach(function (bar) {
+      var section = bar.closest('section');
+      var items = section.querySelectorAll('[data-domain]');
+      var empty = document.createElement('p');
+      empty.className = 'filter-empty';
+      empty.hidden = true;
+      empty.textContent = 'Nothing here in this area yet.';
+      bar.after(empty);
+      DOMAINS.forEach(function (d) {
+        var n = d[0] === 'all' ? items.length
+          : section.querySelectorAll('[data-domain="' + d[0] + '"]').length;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.filter = d[0];
+        if (d[0] !== 'all') b.dataset.d = d[0];
+        if (!n) b.classList.add('zero');
+        b.innerHTML = (d[0] !== 'all' ? '<span class="dot"></span>' : '') +
+          d[1] + ' <span class="n">' + n + '</span>';
+        b.addEventListener('click', function () {
+          var cur = document.documentElement.dataset.workFilter || 'all';
+          apply(cur === d[0] ? 'all' : d[0]);
+        });
+        bar.appendChild(b);
+      });
+    });
+
+    function apply(f) {
+      document.documentElement.dataset.workFilter = f;
+      bars.forEach(function (bar) {
+        var section = bar.closest('section');
+        var shown = 0;
+        bar.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.filter === f));
+        });
+        section.querySelectorAll('[data-domain]').forEach(function (el) {
+          el.hidden = f !== 'all' && el.dataset.domain !== f;
+          if (!el.hidden) shown++;
+        });
+        // Hide project group headings whose cards are all filtered out.
+        section.querySelectorAll('.proj-group').forEach(function (g) {
+          var any = false;
+          for (var el = g.nextElementSibling; el && !el.classList.contains('proj-group'); el = el.nextElementSibling) {
+            if (el.matches('[data-domain]') && !el.hidden) { any = true; break; }
+          }
+          g.hidden = !any;
+        });
+        bar.nextElementSibling.hidden = shown > 0;
+      });
+    }
+    apply('all');
+  })();
+
   // Dark / light mode toggle. Icon visibility is handled in CSS via data-theme.
   (function () {
     var btn = document.getElementById('theme-toggle');
