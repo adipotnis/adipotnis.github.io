@@ -303,7 +303,6 @@
     background: color-mix(in srgb, var(--d, var(--ink)) 9%, transparent);
   }
   .work-filter button .n { opacity: 0.6; }
-  .work-filter button.zero:not([aria-pressed="true"]) { opacity: 0.45; }
   @media (max-width: 600px) {
     /* one swipeable row on phones instead of wrapping */
     .work-filter {
@@ -956,11 +955,11 @@
       DOMAINS.forEach(function (d) {
         var n = d[0] === 'all' ? items.length
           : section.querySelectorAll('[data-domain="' + d[0] + '"]').length;
+        if (!n) return; // no items in this area yet: hide its chip
         var b = document.createElement('button');
         b.type = 'button';
         b.dataset.filter = d[0];
         if (d[0] !== 'all') b.dataset.d = d[0];
-        if (!n) b.classList.add('zero');
         b.innerHTML = (d[0] !== 'all' ? '<span class="dot"></span>' : '') +
           d[1] + ' <span class="n">' + n + '</span>';
         b.addEventListener('click', function () {
