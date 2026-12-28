@@ -116,12 +116,12 @@
   }
 
   .art-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
+    columns: 2 280px;
+    column-gap: 1.25rem;
   }
   .art-grid figure {
-    margin: 0;
+    margin: 0 0 1.25rem;
+    break-inside: avoid;
     border: 1px solid var(--rule);
     border-radius: 6px;
     overflow: hidden;
@@ -143,9 +143,12 @@
     display: block;
   }
 
+  /* Tall notebook pages: show the whole page instead of cropping */
+  .art-grid img.full { height: auto; }
+
   @media (max-width: 600px) {
-    .art-grid { grid-template-columns: 1fr; }
-    .art-grid img { height: 260px; }
+    .art-grid { columns: 1; }
+    .art-grid img:not(.full) { height: 260px; }
   }
 </style>
 <script>
@@ -185,15 +188,15 @@
         <figcaption>Enamel keychain, doodles with Pentel Mattehop</figcaption>
       </figure>
       <figure>
-        <img src="artwork/sketchbook-doodles.jpg" alt="Sketchbook page filled with pen and marker doodles, including a wizard, bluebell flowers, a rainbow-outlined cat, a caterpillar, and birds">
+        <img class="full" src="artwork/sketchbook-doodles.jpg" alt="Sketchbook page filled with pen and marker doodles, including a wizard, bluebell flowers, a rainbow-outlined cat, a caterpillar, and birds">
         <figcaption>Sketchbook doodles, pen and marker</figcaption>
       </figure>
       <figure>
-        <img src="artwork/grid-paper-doodles-1.jpg" alt="Grid paper page of marker doodles, including a duck saying kwak, a dog in a red cap, cats, and an agent-environment loop diagram">
+        <img class="full" src="artwork/grid-paper-doodles-1.jpg" alt="Grid paper page of marker doodles, including a duck saying kwak, a dog in a red cap, cats, and an agent-environment loop diagram">
         <figcaption>Grid paper doodles, pen and marker</figcaption>
       </figure>
       <figure>
-        <img src="artwork/grid-paper-doodles-2.jpg" alt="Grid paper page of colorful marker doodles, including black cats, a purple flower, a fluffy blue creature, a purple robot, and a sleeping Earth and Moon">
+        <img class="full" src="artwork/grid-paper-doodles-2.jpg" alt="Grid paper page of colorful marker doodles, including black cats, a purple flower, a fluffy blue creature, a purple robot, and a sleeping Earth and Moon">
         <figcaption>Grid paper doodles, pen and marker</figcaption>
       </figure>
     </div>
